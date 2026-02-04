@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ACCESSING SYSTEM</title>
+<style>
+body {
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  font-size: 16px;
+}
+.cursor::after {
+  content: "_";
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<script>
+const lines = [
+  "Initializing secure connection...",
+  "Bypassing firewall...",
+  "Injecting payload...",
+  "Accessing root directory...",
+  "Decrypting data blocks...",
+  "Uploading exploit...",
+  "Root access granted ✔",
+  "",
+  ">>> SYSTEM COMPROMISED <<<"
+];
+
+let i = 0;
+function typeLine() {
+  if (i < lines.length) {
+    document.getElementById("terminal").innerHTML += lines[i] + "<br>";
+    i++;
+    setTimeout(typeLine, 700);
+  }
+}
+typeLine();
+</script>
+
+</body>
+</html>
